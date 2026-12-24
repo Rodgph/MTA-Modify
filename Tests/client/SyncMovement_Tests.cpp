@@ -7,7 +7,7 @@
  *               sync structures
  *
  *  Position syncs have two modes: float (raw 32-bit) and quantized
- *  (SFloatSync<14,10> for X/Y, raw float for Z). Rotation syncs
+ *  (SWorldAxisSync for X/Y, raw float for Z). Rotation syncs
  *  quantize angles into 16-bit ranges. Velocity uses a flag bit to skip
  *  encoding when the vector is zero, and NormVector encoding for direction.
  *
@@ -72,7 +72,7 @@ TEST(SPosition2DSync, RoundTrip_Floats)
     EXPECT_FLOAT_EQ(-150.5f, out.data.vecPosition.fY);
 }
 
-// 2D position (quantized): uses SFloatSync<14,10> for both components.
+// 2D position (quantized): uses the same scale as player movement.
 TEST(SPosition2DSync, RoundTrip_Quantized)
 {
     MockBitStream   bs;
@@ -87,7 +87,38 @@ TEST(SPosition2DSync, RoundTrip_Quantized)
     EXPECT_NEAR(-3000.0f, out.data.vecPosition.fY, 0.01f);
 }
 
-// Low-precision position: X/Y use 16-bit over [-8192, 8192] (step ~0.25),
+// A successful teleport alone misses clipping in the next movement or lightweight update.
+TEST(SPositionSync, World20km)
+{
+    for (float x : {-10000.0f, -8192.5f, 8191.5f, 10000.0f})
+    {
+        MockBitStream             bs;
+        SPositionSync             position;
+        SPosition2DSync           radar;
+        SLowPrecisionPositionSync distant;
+        position.data.vecPosition.fX = radar.data.vecPosition.fX = distant.data.vecPosition.fX = x;
+        position.data.vecPosition.fY = radar.data.vecPosition.fY = distant.data.vecPosition.fY = -x;
+        position.data.vecPosition.fZ = distant.data.vecPosition.fZ = 100.0f;
+        position.Write(bs);
+        radar.Write(bs);
+        distant.Write(bs);
+        bs.ResetReadPointer();
+        SPositionSync             p;
+        SPosition2DSync           r;
+        SLowPrecisionPositionSync d;
+        ASSERT_TRUE(p.Read(bs));
+        ASSERT_TRUE(r.Read(bs));
+        ASSERT_TRUE(d.Read(bs));
+        EXPECT_FLOAT_EQ(p.data.vecPosition.fX, x);
+        EXPECT_FLOAT_EQ(p.data.vecPosition.fY, -x);
+        EXPECT_FLOAT_EQ(r.data.vecPosition.fX, x);
+        EXPECT_FLOAT_EQ(r.data.vecPosition.fY, -x);
+        EXPECT_NEAR(d.data.vecPosition.fX, x, 0.252f);
+        EXPECT_NEAR(d.data.vecPosition.fY, -x, 0.252f);
+    }
+}
+
+// Low-precision position: X/Y use 16-bit over [-16384, 16384] (step ~0.5),
 // Z uses an 11-bit integer offset by -110 (step = 1). Used for lightweight
 // sync where exact position is less critical.
 TEST(SLowPrecisionPositionSync, RoundTrip)

@@ -1,0 +1,5 @@
+<meta>
+    <info name="EMI | Teste de alcance do mapa" type="script" />
+    <script src="server.lua" type="server" />
+    <script src="client.lua" type="client" />
+</meta>

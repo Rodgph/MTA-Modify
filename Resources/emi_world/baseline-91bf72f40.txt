@@ -1,0 +1,12 @@
+[2026-12-23 22:52:13] emi_world OK target=0,0 client=-0.3,-0.0,101.6 server=-0.3,0.0,101.6 camera=3.6 ground=true
+[2026-12-23 22:52:16] emi_world OK target=3100,0 client=3099.7,-0.0,101.6 server=3099.7,0.0,101.6 camera=3.6 ground=true
+[2026-12-23 22:52:19] emi_world OK target=6000,0 client=5999.7,-0.0,101.6 server=5999.7,0.0,101.6 camera=3.6 ground=true
+[2026-12-23 22:52:21] emi_world FAIL target=10000,0 client=10000.0,0.0,46.0 server=8191.0,0.0,47.7 camera=3.7 ground=false
+[2026-12-23 22:52:24] emi_world FAIL target=-10000,0 client=-10000.0,0.0,46.0 server=-8192.0,0.0,47.1 camera=3.7 ground=false
+[2026-12-23 22:52:26] emi_world FAIL target=0,10000 client=0.0,10000.0,46.0 server=0.0,8191.0,47.1 camera=3.7 ground=false
+[2026-12-23 22:52:29] emi_world FAIL target=0,-10000 client=0.0,-10000.0,46.0 server=0.0,-8192.0,47.1 camera=3.7 ground=false
+[2026-12-23 22:52:31] emi_world FAIL target=10000,10000 client=10000.0,10000.0,46.0 server=8191.0,8191.0,47.1 camera=3.7 ground=false
+[2026-12-23 22:52:34] emi_world FAIL target=-10000,10000 client=-10000.0,10000.0,46.0 server=-8192.0,8191.0,47.1 camera=3.7 ground=false
+[2026-12-23 22:52:36] emi_world FAIL target=-10000,-10000 client=-10000.0,-10000.0,46.0 server=-8192.0,-8192.0,47.1 camera=3.7 ground=false
+[2026-12-23 22:52:39] emi_world FAIL target=10000,-10000 client=10000.0,-10000.0,46.0 server=8191.0,-8192.0,47.1 camera=3.7 ground=false
+[2026-12-23 22:52:39] emi_world total 3/11

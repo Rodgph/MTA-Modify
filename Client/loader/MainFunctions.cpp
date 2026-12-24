@@ -1962,8 +1962,12 @@ int LaunchGame(SString strCmdLine)
     // Clear previous on quit commands
     SetOnQuitCommand("");
 
-    // Show splash screen
-    ShowSplash(g_hInstance);
+    // The topmost splash otherwise covers modal diagnostics from startup plugins.
+#if MTASA_VERSION_TYPE == VERSION_TYPE_CUSTOM
+    wchar_t asiMode[2]{};
+    if (GetEnvironmentVariableW(L"EMI_ASI", asiMode, 2) != 1 || asiMode[0] != L'1')
+#endif
+        ShowSplash(g_hInstance);
 
     // Wait for game to launch
     DWORD dwExitCode = static_cast<DWORD>(-1);

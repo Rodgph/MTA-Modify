@@ -401,6 +401,8 @@ __pycache__/
 
 
 Bin/
+/.local/
+/Resources/emi_world/run.once
 Build/
 InstallFiles/
 utils/DXFiles.zip

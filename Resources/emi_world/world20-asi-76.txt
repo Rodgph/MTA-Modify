@@ -1,0 +1,28 @@
+[2026-12-23 23:26:24] emi_world OK target=0,0 client=-0.3,-0.0,101.6 server=-0.3,0.0,101.6 camera=1.7 ground=true
+[2026-12-23 23:26:27] emi_world OK target=3100,0 client=3099.7,-0.0,101.6 server=3099.7,0.0,101.6 camera=1.7 ground=true
+[2026-12-23 23:26:29] emi_world OK target=6000,0 client=5999.7,-0.0,101.6 server=5999.7,0.0,101.6 camera=1.7 ground=true
+[2026-12-23 23:26:32] emi_world OK target=10000,0 client=9999.7,-0.0,101.6 server=9999.7,0.0,101.6 camera=1.7 ground=true
+[2026-12-23 23:26:34] emi_world OK target=-10000,0 client=-10000.3,-0.0,101.6 server=-10000.3,0.0,101.6 camera=1.7 ground=true
+[2026-12-23 23:26:37] emi_world OK target=0,10000 client=-0.3,10000.0,101.6 server=-0.3,10000.0,101.6 camera=1.7 ground=true
+[2026-12-23 23:26:40] emi_world OK target=0,-10000 client=-0.3,-10000.0,101.6 server=-0.3,-10000.0,101.6 camera=1.7 ground=true
+[2026-12-23 23:26:42] emi_world OK target=10000,10000 client=9999.7,10000.0,101.6 server=9999.7,10000.0,101.6 camera=1.7 ground=true
+[2026-12-23 23:26:45] emi_world OK target=-10000,10000 client=-10000.3,10000.0,101.6 server=-10000.3,10000.0,101.6 camera=1.7 ground=true
+[2026-12-23 23:26:47] emi_world OK target=-10000,-10000 client=-10000.3,-10000.0,101.6 server=-10000.3,-10000.0,101.6 camera=1.7 ground=true
+[2026-12-23 23:26:50] emi_world OK target=10000,-10000 client=9999.7,-10000.0,101.6 server=9999.7,-10000.0,101.6 camera=1.7 ground=true
+[2026-12-23 23:26:50] emi_world total 11/11
+[2026-12-23 23:26:24] [Output] : emi_probe 0,0 server=pad local=pad
+[2026-12-23 23:26:27] [Output] : emi_probe 3100,0 server=pad local=pad
+[2026-12-23 23:26:29] [Output] : emi_probe 6000,0 server=pad local=pad
+[2026-12-23 23:26:32] [Output] : emi_probe 10000,0 server=pad local=pad
+[2026-12-23 23:26:34] [Output] : emi_probe -10000,0 server=pad local=pad
+[2026-12-23 23:26:37] [Output] : emi_probe 0,10000 server=pad local=pad
+[2026-12-23 23:26:40] [Output] : emi_probe 0,-10000 server=pad local=pad
+[2026-12-23 23:26:42] [Output] : emi_probe 10000,10000 server=pad local=pad
+[2026-12-23 23:26:45] [Output] : emi_probe -10000,10000 server=pad local=pad
+[2026-12-23 23:26:47] [Output] : emi_probe -10000,-10000 server=pad local=pad
+[2026-12-23 23:26:50] [Output] : emi_probe 10000,-10000 server=pad local=pad
+Loading: $fastman92limitAdjuster.asi
+Loaded: $fastman92limitAdjuster.asi
+Starting fastman92 limit adjuster 7.6, compilation time: Jun 14 2024 06:14:37 (UTC)
+App detected: GTA SA 1.0 US HOODLUM 14383616 bytes
+Number of memory changes made: 22

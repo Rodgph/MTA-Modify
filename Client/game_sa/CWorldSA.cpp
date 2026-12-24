@@ -627,6 +627,20 @@ float CWorldSA::FindGroundZFor3DPosition(CVector* vecPosition)
         add     esp, 0x14
     }
     // clang-format on
+    // Outside the original map the native query can return sea level even while a ped
+    // stands on a streamed object. Only replace that ambiguous result on a nearby hit.
+    if (fReturn == 0.0f && (std::abs(fX) > 3000.0f || std::abs(fY) > 3000.0f))
+    {
+        SLineOfSightFlags flags;
+        flags.bCheckVehicles = false;
+        flags.bCheckPeds = false;
+        CVector    end(fX, fY, fZ - 4.0f);
+        CColPoint* hit = nullptr;
+        if (ProcessLineOfSight(vecPosition, &end, &hit, nullptr, flags, nullptr) && hit)
+            fReturn = hit->GetPosition().fZ;
+        if (hit)
+            hit->Destroy();
+    }
     return fReturn;
 }
 

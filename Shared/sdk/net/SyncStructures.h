@@ -25,7 +25,6 @@
 
 // Used to make sure that any position values we receive are at least half sane
 #define SYNC_POSITION_LIMIT 100000.0f
-// Note: Using SFloatSync < 14, 10 > also limits the range from -8191 to 8192
 
 #pragma pack(push)
 #pragma pack(1)
@@ -219,6 +218,10 @@ struct SPedStatSync : public SFloatAsBitsSync<14>
 //               Position               //
 //                                      //
 //////////////////////////////////////////
+// Reach both edges of the 20 km world without growing the 24-bit coordinate fields.
+// The signed integer range is [-16384, 16383], with a step of 1/512 metre.
+using SWorldAxisSync = SFloatSync<15, 9>;
+
 struct SPositionSync : public ISyncStructure
 {
     SPositionSync(bool bUseFloats = false) : m_bUseFloats(bUseFloats) {}
@@ -233,7 +236,7 @@ struct SPositionSync : public ISyncStructure
         }
         else
         {
-            SFloatSync<14, 10> x, y;
+            SWorldAxisSync x, y;
 
             if (bitStream.Read(&x) && bitStream.Read(&y) && bitStream.Read(data.vecPosition.fZ))
             {
@@ -258,7 +261,7 @@ struct SPositionSync : public ISyncStructure
         }
         else
         {
-            SFloatSync<14, 10> x, y;
+            SWorldAxisSync x, y;
             x.data.fValue = data.vecPosition.fX;
             y.data.fValue = data.vecPosition.fY;
 
@@ -290,7 +293,7 @@ struct SPosition2DSync : public ISyncStructure
         }
         else
         {
-            SFloatSync<14, 10> x, y;
+            SWorldAxisSync x, y;
 
             if (bitStream.Read(&x) && bitStream.Read(&y))
             {
@@ -314,7 +317,7 @@ struct SPosition2DSync : public ISyncStructure
         }
         else
         {
-            SFloatSync<14, 10> x, y;
+            SWorldAxisSync x, y;
             x.data.fValue = data.vecPosition.fX;
             y.data.fValue = data.vecPosition.fY;
 
@@ -333,10 +336,18 @@ private:
 };
 
 // Low precision positions:
-// - Write X and Y components bound to [-8192, 8192], with a max error of 0.25 units.
+// - Round X and Y to the nearest half metre so distant entities also cover the expanded world.
 // - Write Z bound to [-110, 1938], with a max error of 1 unit.
 struct SLowPrecisionPositionSync : public ISyncStructure
 {
+    static constexpr float AxisRange = 16384.0f;
+
+    static unsigned short EncodeAxis(float value)
+    {
+        const float bounded = SharedUtil::Clamp(-AxisRange, value, AxisRange);
+        return static_cast<unsigned short>((bounded + AxisRange) * (65535.0f / (2 * AxisRange)) + 0.5f);
+    }
+
     bool Read(NetBitStreamInterface& bitStream)
     {
         unsigned short usX;
@@ -345,20 +356,18 @@ struct SLowPrecisionPositionSync : public ISyncStructure
 
         if (!bitStream.Read(usX) || !bitStream.Read(usY) || !bitStream.ReadBits(reinterpret_cast<char*>(&usZ), 11))
             return false;
-        data.vecPosition.fX = 16384.0f * (usX / 65535.0f) - 8192.0f;
-        data.vecPosition.fY = 16384.0f * (usY / 65535.0f) - 8192.0f;
+        data.vecPosition.fX = 2 * AxisRange * (usX / 65535.0f) - AxisRange;
+        data.vecPosition.fY = 2 * AxisRange * (usY / 65535.0f) - AxisRange;
         data.vecPosition.fZ = static_cast<float>(usZ) - 110.0f;
         return true;
     }
 
     void Write(NetBitStreamInterface& bitStream) const
     {
-        float fX = SharedUtil::Clamp(-8192.0f, data.vecPosition.fX, 8192.0f);
-        float fY = SharedUtil::Clamp(-8192.0f, data.vecPosition.fY, 8192.0f);
         float fZ = SharedUtil::Clamp(-110.0f, data.vecPosition.fZ, 2048.0f - 110.0f);
 
-        unsigned short usX = static_cast<unsigned short>(((fX + 8192.0f) / 16384.0f) * 65535.0f);
-        unsigned short usY = static_cast<unsigned short>(((fY + 8192.0f) / 16384.0f) * 65535.0f);
+        unsigned short usX = EncodeAxis(data.vecPosition.fX);
+        unsigned short usY = EncodeAxis(data.vecPosition.fY);
         unsigned short usZ = static_cast<unsigned short>(fZ + 110.0f);
 
         bitStream.Write(usX);

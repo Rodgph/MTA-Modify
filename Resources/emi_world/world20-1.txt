@@ -1,0 +1,23 @@
+[2026-12-23 23:07:30] emi_world OK target=0,0 client=-0.3,-0.0,101.6 server=-0.3,0.0,101.6 camera=3.8 ground=true
+[2026-12-23 23:07:33] emi_world OK target=3100,0 client=3099.7,-0.0,101.6 server=3099.7,0.0,101.6 camera=3.8 ground=true
+[2026-12-23 23:07:35] emi_world OK target=6000,0 client=5999.7,-0.0,101.6 server=5999.7,0.0,101.6 camera=3.8 ground=true
+[2026-12-23 23:07:38] emi_world OK target=10000,0 client=9999.7,-0.0,101.6 server=9999.7,0.0,101.6 camera=3.8 ground=true
+[2026-12-23 23:07:40] emi_world OK target=-10000,0 client=-10000.3,-0.0,101.6 server=-10000.3,0.0,101.6 camera=3.8 ground=true
+[2026-12-23 23:07:43] emi_world FAIL target=0,10000 client=-0.3,10000.0,101.6 server=-0.3,10000.0,101.6 camera=3.8 ground=false
+[2026-12-23 23:07:45] emi_world OK target=0,-10000 client=-0.3,-10000.0,101.6 server=-0.3,-10000.0,101.6 camera=3.8 ground=true
+[2026-12-23 23:07:48] emi_world OK target=10000,10000 client=9999.7,10000.0,101.6 server=9999.7,10000.0,101.6 camera=3.8 ground=true
+[2026-12-23 23:07:51] emi_world OK target=-10000,10000 client=-10000.3,10000.0,101.6 server=-10000.3,10000.0,101.6 camera=3.8 ground=true
+[2026-12-23 23:07:53] emi_world OK target=-10000,-10000 client=-10000.3,-10000.0,101.6 server=-10000.3,-10000.0,101.6 camera=1.6 ground=true
+[2026-12-23 23:07:56] emi_world OK target=10000,-10000 client=9999.7,-10000.0,101.6 server=9999.7,-10000.0,101.6 camera=3.7 ground=true
+[2026-12-23 23:07:56] emi_world total 10/11
+[2026-12-23 23:07:30] [Output] : emi_probe 0,0 server=pad local=pad
+[2026-12-23 23:07:33] [Output] : emi_probe 3100,0 server=pad local=pad
+[2026-12-23 23:07:35] [Output] : emi_probe 6000,0 server=pad local=pad
+[2026-12-23 23:07:38] [Output] : emi_probe 10000,0 server=pad local=pad
+[2026-12-23 23:07:40] [Output] : emi_probe -10000,0 server=pad local=pad
+[2026-12-23 23:07:43] [Output] : emi_probe 0,10000 server=pad local=pad
+[2026-12-23 23:07:45] [Output] : emi_probe 0,-10000 server=pad local=pad
+[2026-12-23 23:07:48] [Output] : emi_probe 10000,10000 server=pad local=pad
+[2026-12-23 23:07:51] [Output] : emi_probe -10000,10000 server=pad local=pad
+[2026-12-23 23:07:53] [Output] : emi_probe -10000,-10000 server=pad local=pad
+[2026-12-23 23:07:56] [Output] : emi_probe 10000,-10000 server=pad local=pad

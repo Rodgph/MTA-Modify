@@ -1,0 +1,11 @@
+[2026-12-23 22:53:24] [Output] : emi_probe 0,0 server=pad local=pad
+[2026-12-23 22:53:26] [Output] : emi_probe 3100,0 server=pad local=pad
+[2026-12-23 22:53:29] [Output] : emi_probe 6000,0 server=pad local=pad
+[2026-12-23 22:53:31] [Output] : emi_probe 10000,0 server=miss local=pad
+[2026-12-23 22:53:34] [Output] : emi_probe -10000,0 server=miss local=pad
+[2026-12-23 22:53:36] [Output] : emi_probe 0,10000 server=miss local=pad
+[2026-12-23 22:53:39] [Output] : emi_probe 0,-10000 server=miss local=pad
+[2026-12-23 22:53:41] [Output] : emi_probe 10000,10000 server=miss local=pad
+[2026-12-23 22:53:44] [Output] : emi_probe -10000,10000 server=miss local=pad
+[2026-12-23 22:53:47] [Output] : emi_probe -10000,-10000 server=miss local=pad
+[2026-12-23 22:53:49] [Output] : emi_probe 10000,-10000 server=miss local=pad
